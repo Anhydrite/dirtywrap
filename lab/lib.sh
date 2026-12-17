@@ -23,7 +23,18 @@ need() {
 }
 
 ensure_key() {
-	[ -f "$SSH_KEY" ] || ssh-keygen -q -t ed25519 -N '' -f "$SSH_KEY"
+	local lock=$CACHE/.key.lock
+	mkdir -p "$CACHE"
+	if [ -f "$SSH_KEY" ]; then return 0; fi
+	# Serialize concurrent lab runs (both scripts share one cache dir).
+	if command -v flock >/dev/null 2>&1; then
+		(
+			flock 9
+			[ -f "$SSH_KEY" ] || ssh-keygen -q -t ed25519 -N '' -f "$SSH_KEY"
+		) 9>"$lock"
+	else
+		[ -f "$SSH_KEY" ] || ssh-keygen -q -t ed25519 -N '' -f "$SSH_KEY"
+	fi
 }
 
 fetch() {

@@ -1,0 +1,5 @@
+=== test_debian13.sh 2026-12-17T22:31:30Z ===
+uid=0(root) gid=65534(nogroup) groups=65534(nogroup)
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+6.12.121+deb13-cloud-amd64
+DIRTYWRAP_ROOT_OK

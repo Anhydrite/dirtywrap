@@ -1,0 +1,5 @@
+=== test_ubuntu2404.sh 2026-12-17T22:31:30Z ===
+uid=0(root) gid=65534(nogroup) groups=65534(nogroup)
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+6.8.0-155-generic
+DIRTYWRAP_ROOT_OK

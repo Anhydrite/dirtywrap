@@ -95,6 +95,8 @@ in the same script. The page cache is restored by reboot or
   Agustín Niccolini.
 - This repository packages a cleaned single-file version of the public PoC plus
   a reproducible QEMU test lab for Ubuntu 24.04 and Debian 13.
+- Independent write-up with root-cause analysis and Sigma/auditd detection
+  rules: <https://ahmedmemon.io/posts/dirty-wrap-cve-2026-145930/>.
 
 ## License
 
